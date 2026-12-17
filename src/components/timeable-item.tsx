@@ -4,6 +4,7 @@ interface Props {
     label: string;
     period: [string, string];
     description: string;
+    highlights?: string[];
 }
 
 export default function TimeableItem({
@@ -12,6 +13,7 @@ export default function TimeableItem({
     label,
     period,
     description,
+    highlights,
 }: Props) {
     return (
         <li>
@@ -35,7 +37,16 @@ export default function TimeableItem({
                             {period[0]} - {period[1]}
                         </span>
                     </div>
-                    <p className="text-muted-foreground">{description}</p>
+                    {description && (
+                        <p className="text-muted-foreground mt-2">{description}</p>
+                    )}
+                    {highlights && highlights.length > 0 && (
+                        <ul className="text-muted-foreground list-disc pl-5 mt-2 space-y-1">
+                            {highlights.map((highlight) => (
+                                <li key={highlight}>{highlight}</li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </div>
         </li>

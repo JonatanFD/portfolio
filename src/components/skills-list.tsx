@@ -41,6 +41,14 @@ import { ApacheKafkaDark } from "./ui/svgs/apacheKafkaDark.tsx";
 import { ApacheKafkaLight } from "./ui/svgs/apacheKafkaLight.tsx";
 import { Vercel } from "./ui/svgs/vercel.tsx";
 import { VercelDark } from "./ui/svgs/vercelDark.tsx";
+import { Terraform } from "./ui/svgs/terraform.tsx";
+import { AwsDark } from "./ui/svgs/awsDark.tsx";
+import { AwsLight } from "./ui/svgs/awsLight.tsx";
+import { Istio } from "./ui/svgs/istio.tsx";
+import { Cilium } from "./ui/svgs/cilium.tsx";
+import { Helm } from "./ui/svgs/helm.tsx";
+import { Sonarqube } from "./ui/svgs/sonarqube.tsx";
+import { Owasp } from "./ui/svgs/owasp.tsx";
 
 type Skill = {
     name: string;
@@ -54,39 +62,42 @@ type SkillCategory = {
 
 const categories: SkillCategory[] = [
     {
-        title: "Frontend",
+        title: "Infrastructure",
         skills: [
+            { name: "Docker", icon: <Docker /> },
+            { name: "Kubernetes", icon: <Kubernetes /> },
             {
-                name: "React",
+                name: "AWS",
                 icon: (
                     <>
-                        <ReactDark className="hidden dark:inline" />
-                        <ReactLight className="inline dark:hidden" />
+                        <AwsDark className="hidden dark:inline" />
+                        <AwsLight className="inline dark:hidden" />
                     </>
                 ),
             },
+            { name: "Azure", icon: <Azure /> },
+            { name: "Terraform", icon: <Terraform /> },
+            { name: "Helm", icon: <Helm /> },
+            { name: "Istio", icon: <Istio /> },
+            { name: "Cilium", icon: <Cilium /> },
+            { name: "Linux", icon: <Linux /> },
+            { name: "Jenkins", icon: <Jenkins /> },
             {
-                name: "Next.js",
+                name: "Vercel",
                 icon: (
                     <>
-                        <NextjsIconDark />
+                        <Vercel className="dark:hidden" />
+                        <VercelDark className="hidden dark:inline" />
                     </>
                 ),
             },
-            { name: "Tailwind CSS", icon: <Tailwindcss /> },
-            {
-                name: "Astro",
-                icon: (
-                    <>
-                        <AstroIconDark className="hidden dark:inline" />
-                        <AstroIconLight className="inline dark:hidden" />
-                    </>
-                ),
-            },
-            {
-                name: "TypeScript",
-                icon: <Typescript />,
-            },
+        ],
+    },
+    {
+        title: "Security",
+        skills: [
+            { name: "SonarQube", icon: <Sonarqube /> },
+            { name: "OWASP", icon: <Owasp /> },
         ],
     },
     {
@@ -130,21 +141,38 @@ const categories: SkillCategory[] = [
         ],
     },
     {
-        title: "Infrastructure",
+        title: "Frontend",
         skills: [
-            { name: "Docker", icon: <Docker /> },
-            { name: "Kubernetes", icon: <Kubernetes /> },
-            { name: "Azure", icon: <Azure /> },
-            { name: "Linux", icon: <Linux /> },
-            { name: "Jenkins", icon: <Jenkins /> },
             {
-                name: "Vercel",
+                name: "React",
                 icon: (
                     <>
-                        <Vercel className="dark:hidden" />
-                        <VercelDark className="hidden dark:inline" />
+                        <ReactDark className="hidden dark:inline" />
+                        <ReactLight className="inline dark:hidden" />
                     </>
                 ),
+            },
+            {
+                name: "Next.js",
+                icon: (
+                    <>
+                        <NextjsIconDark />
+                    </>
+                ),
+            },
+            { name: "Tailwind CSS", icon: <Tailwindcss /> },
+            {
+                name: "Astro",
+                icon: (
+                    <>
+                        <AstroIconDark className="hidden dark:inline" />
+                        <AstroIconLight className="inline dark:hidden" />
+                    </>
+                ),
+            },
+            {
+                name: "TypeScript",
+                icon: <Typescript />,
             },
         ],
     },
