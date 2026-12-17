@@ -41,6 +41,9 @@ import { ApacheKafkaDark } from "./ui/svgs/apacheKafkaDark.tsx";
 import { ApacheKafkaLight } from "./ui/svgs/apacheKafkaLight.tsx";
 import { Vercel } from "./ui/svgs/vercel.tsx";
 import { VercelDark } from "./ui/svgs/vercelDark.tsx";
+import { Terraform } from "./ui/svgs/terraform.tsx";
+import { AwsDark } from "./ui/svgs/awsDark.tsx";
+import { AwsLight } from "./ui/svgs/awsLight.tsx";
 
 type Skill = {
     name: string;
@@ -134,7 +137,17 @@ const categories: SkillCategory[] = [
         skills: [
             { name: "Docker", icon: <Docker /> },
             { name: "Kubernetes", icon: <Kubernetes /> },
+            {
+                name: "AWS",
+                icon: (
+                    <>
+                        <AwsDark className="hidden dark:inline" />
+                        <AwsLight className="inline dark:hidden" />
+                    </>
+                ),
+            },
             { name: "Azure", icon: <Azure /> },
+            { name: "Terraform", icon: <Terraform /> },
             { name: "Linux", icon: <Linux /> },
             { name: "Jenkins", icon: <Jenkins /> },
             {
