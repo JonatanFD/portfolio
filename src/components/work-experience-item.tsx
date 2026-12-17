@@ -6,6 +6,7 @@ interface Props {
     role: string;
     period: [string, string];
     description: string;
+    highlights?: string[];
 }
 
 export default function WorkExperienceItem({
@@ -14,6 +15,7 @@ export default function WorkExperienceItem({
     role,
     period,
     description,
+    highlights,
 }: Props) {
     return (
         <TimeableItem
@@ -22,6 +24,7 @@ export default function WorkExperienceItem({
             label={role}
             period={period}
             description={description}
+            highlights={highlights}
         />
     );
 }
